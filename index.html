@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Darling</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at top,#3b0a4f,#120015 75%);
+  font-family:Georgia, serif;
+  overflow:hidden;
+  color:white;
+}
+
+/* ================= HEART BACKGROUND ================= */
+#hearts{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+.heart{
+  position:absolute;
+  bottom:-40px;
+  opacity:.5;
+  animation:floatUp linear infinite;
+  filter:blur(.3px);
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(.6);opacity:0}
+  15%{opacity:.5}
+  100%{transform:translateY(-120vh) scale(1.4);opacity:0}
+}
+
+/* ================= SCREENS ================= */
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:2;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .8s ease, transform .8s ease;
+  transform:scale(1.05);
+}
+.screen.active{
+  opacity:1;
+  pointer-events:auto;
+  transform:scale(1);
+}
+
+/* ================= BUTTON ================= */
+.btn{
+  padding:16px 45px;
+  margin:18px;
+  font-size:20px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff5fa2,#ff8ccf);
+  color:white;
+  box-shadow:0 0 20px rgba(255,90,170,.7);
+  transition:.3s ease;
+}
+.btn:hover{box-shadow:0 0 30px rgba(255,120,200,1)}
+.btn:active{transform:scale(.94)}
+
+/* ================= LETTER ================= */
+.letter{
+  width:92%;
+  max-width:1100px;
+  height:78vh;
+  overflow-y:auto;
+  background:transparent;
+  color:#ff6fb1;
+  padding:25px;
+  font-size:1.9rem;
+  line-height:2.7;
+  text-shadow:0 0 10px rgba(255,120,200,.6);
+  scroll-behavior:smooth;
+}
+
+/* ================= FINAL LOVE ================= */
+.final-love{
+  text-align:center;
+  font-size:3.2rem;
+  line-height:1.5;
+  letter-spacing:2px;
+  color:#ffd1e8;
+  text-shadow:
+    0 0 18px rgba(255,120,200,.9),
+    0 0 40px rgba(255,90,170,1);
+  white-space:pre-line;
+  animation:fadeIn 1.5s ease forwards;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ================= NO SCREEN ================= */
+.no-text{
+  color:#ffb0b0;
+  font-size:3rem;
+  line-height:1.6;
+  text-align:center;
+  text-shadow:0 0 20px rgba(255,120,120,.9);
+}
+.no-heart{
+  font-size:3.5rem;
+  margin-top:20px;
+}
+
+/* ================= CURSOR ================= */
+.cursor{
+  display:inline-block;
+  margin-left:6px;
+  animation:blink 1s infinite;
+}
+@keyframes blink{
+  0%,50%{opacity:1}
+  51%,100%{opacity:0}
+}
+
+::-webkit-scrollbar{width:0}
+</style>
+</head>
+
+<body>
+
+<!-- HEARTS -->
+<div id="hearts"></div>
+
+<script>
+const icons=["💖","💕","💗","❤️","💞"];
+const box=document.getElementById("hearts");
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.textContent=icons[Math.floor(Math.random()*icons.length)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(18+Math.random()*30)+"px";
+  h.style.animationDuration=(10+Math.random()*10)+"s";
+  box.appendChild(h);
+  setTimeout(()=>h.remove(),22000);
+},350);
+</script>
+
+<!-- SCREEN 1 -->
+<div id="s1" class="screen active">
+  <h1 style="text-align:center;font-size:2.7rem;text-shadow:0 0 18px rgba(255,120,200,.9);">
+    A SPECIAL THING FOR MY DARLING 💖
+  </h1>
+  <button class="btn" onclick="go(2)">Continue</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="s2" class="screen">
+  <h2>Something special for you 💌</h2>
+  <button class="btn" onclick="go(3)">Open</button>
+</div>
+
+<!-- SCREEN 3 LETTER (UNCHANGED) -->
+<div id="s3" class="screen">
+<div class="letter">
+
+<strong>Dear donika,</strong><br><br>
+
+Yaad hai jab ham logo ne sabse phele baat kare thii  
+<strong>13 September 2025</strong> mere liye special din tha bhot zayada  
+i was like koi toh accha aadmi  
+but after that i fell for you  
+
+aapne mujhe bhot zayada support kiya  
+mere hard time mein  
+jab dada ji ki death hui thii  
+u supported me yrr literally  
+
+i was like i love you more than me  
+and then mein ne aapko propose kiya tha  
+and i still remember mein ne kya kya bola tha  
+
+<br><br>
+तुम मेरी जिंदगी की सबसे खूबसूरत वजह हो,<br>
+तुम्हारी मुस्कान मेरे हर दुख को दूर कर देती है।<br>
+तुम्हारी आँखों में मेरी दुनिया बसती है,<br>
+और तुम्हारे बिना सब कुछ अधूरा लगता है।<br>
+हर सुबह तुम्हारे ख्यालों से शुरू होती है,<br>
+और हर रात तुम्हारे सपनों में खत्म होती है।<br>
+तुम मेरी दुआओं में हमेशा शामिल हो,<br>
+तुम्हारा हाथ पकड़ना मेरी ख्वाहिश है।<br>
+क्या तुम मेरी जिंदगी की हमेशा की साथी बनोगी,<br>
+मेरे हर लम्हे की रौशनी बनकर?
+
+<br><br>
+<strong>28 September</strong> – the first proposal given by me  
+
+<br><br>
+<strong>24 November</strong> she give me her hair band  
+
+<br><br>
+<strong>1 December</strong> ek saath sabse pheli photo khichi thii  
+
+<br><br>
+<strong>9 December</strong> ek saath ISCKON temple gaye thaee  
+
+<br><br>
+<strong>11 December</strong> the letter given by me 💌  
+
+<br><br>
+bbg but after that I realise it is too early  
+than i decided a date <strong>12 March</strong> jo aaj hai  
+
+literally aapne meri life ke ander light la dee  
+
+i still remember <strong>24 November</strong> jab aapne mujhe hair band diya tha  
+i was fell deeply  
+
+aur jo hair band hai hamesha mere saath he rahega  
+
+yaad hai first ever edit  
+jo raat ko bheji thii  
+i fell for that  
+
+woh mujhe bhot pyari lagte hai  
+
+aur yaad hai jab saath mein photo khichi thii  
+roz dekhta hu mein yrrrr  
+
+but literally i love you a lot  
+i am alone with you donika  
+
+aap mere liye bhot bhot special hoo  
+
+but i understand your situation  
+jab mein ne notice kiya ki aap abhi stress mein ho  
+
+soo i decided to propose you on <strong>12-03-26</strong>  
+
+donika mere liye bhot special hoga  
+
+i have not fell for you for the physical touches  
+I really love your soul and nature  
+
+you are the prettiest girl ever in my life  
+
+i have written something for you…
+
+<br><br>
+तेरे बिना अब कोई ख़्वाहिश अधूरी लगे,<br>
+तेरी हर मुस्कान मुझे अपनी सी पूरी लगे।<br>
+दिल ने जो भी दुआ माँगी, तू ही उसमें आई,<br>
+क्या तू हमेशा के लिए मेरी हो जाएगी?<br>
+आओ इस मोहब्बत को एक नाम दे दें
+
+<br><br>
+I actually fell for you blindly  
+I want to make you my forever  
+
+I really love you  
+I don’t give a fuck about world  
+
+you are more important for me  
+
+<br><br>
+<strong>Maybe your love<br>
+Deepender 🎀</strong>
+
+<br><br>
+<button class="btn" onclick="yes()">YES</button>
+<button class="btn" onclick="no()">NO</button>
+
+</div>
+</div>
+
+<!-- SCREEN 4 YES -->
+<div id="s4" class="screen">
+  <h1 id="typeText" class="final-love"></h1>
+</div>
+
+<!-- SCREEN 5 NO -->
+<div id="s5" class="screen">
+  <div class="no-text">
+    I CAN UNDERSTAND YOUR SITUATION<br>
+    NO PROBLEM
+    <div class="no-heart">💔</div>
+  </div>
+</div>
+
+<script>
+function go(n){
+  document.querySelector('.screen.active').classList.remove('active');
+  document.getElementById('s'+n).classList.add('active');
+}
+function yes(){go(4);startTyping()}
+function no(){go(5)}
+
+const text="FROM NOW I’M ALWAYS YOURS\nDARLING\nLOVE YOU BABY 💖";
+let i=0;
+function startTyping(){
+  const el=document.getElementById("typeText");
+  el.innerHTML='<span id="typed"></span><span class="cursor">|</span>';
+  const typed=document.getElementById("typed");
+  i=0;
+  const interval=setInterval(()=>{
+    typed.innerHTML+=text[i]==="\n"?"<br>":text[i];
+    i++;
+    if(i>=text.length) clearInterval(interval);
+  },55);
+}
+</script>
+
+</body>
+</html>
